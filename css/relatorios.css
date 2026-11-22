@@ -1,5 +1,5 @@
 /* Página de relatórios — segue a paleta azul e verde da ExpensePro. */
-body { margin: 0; background: #f9fafb; color: #374151; font-family: Arial, sans-serif; }
+body { margin: 0; background: #f9fafb; color: #374151; font-family: var(--fonte-interface); }
 * { box-sizing: border-box; }
 .marca { text-decoration: none; color: #fff; font-size: 23px; font-weight: 800; }
 .marca span { color: #86efac; }
@@ -22,7 +22,19 @@ th, td { padding: 16px 12px; border-bottom: 1px solid #e5e7eb; }
 .mensagem-vazia { padding: 22px 0; text-align: center; color: #6b7280; }
 .rodape { font-size: 13px; margin: 20px 0 0; color: #6b7280; }
 .link-consulta { text-decoration: none; font-weight: bold; color: #1e3a8a; }
-@media (max-width: 610px) { .indicadores { grid-template-columns: 1fr; gap: 12px; } .indicador, .painel-relatorio { padding: 18px; } h1 { font-size: 26px; } }
+@media (max-width: 610px) {
+  .pagina-relatorios { width: calc(100% - 32px); margin: 22px auto 40px; padding: 0; }
+  .indicadores { grid-template-columns: 1fr; gap: 12px; }
+  .indicador, .painel-relatorio { padding: 18px; }
+  .pagina-relatorios h1 { font-size: 26px; }
+  .filtro-periodo { max-width: none; }
+  .area-tabela thead { display: none; }
+  .area-tabela tbody { display: grid; gap: 8px; }
+  .area-tabela tbody tr { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
+  .area-tabela tbody td { padding: 0; border: 0; }
+  .area-tabela tbody td[data-label="Categoria"] { font-weight: 650; }
+  .area-tabela tbody td[data-label="Total gasto"] { white-space: nowrap; }
+}
 
 /* Filtro mensal solicitado na estrutura original do projeto. */
 .filtro-periodo { max-width: 290px; margin-bottom: 22px; }

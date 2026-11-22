@@ -6,6 +6,7 @@
   const campoData = document.querySelector('#data');
   const campoComprovante = document.querySelector('#comprovante');
   const nomeComprovante = document.querySelector('#comprovante-nome');
+  const mensagemFormulario = document.querySelector('#mensagem-formulario');
   const botaoSalvar = formulario.querySelector('button[type="submit"]');
 
   // Data de hoje já preenchida
@@ -31,8 +32,19 @@
 
   formulario.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    if (!valorValido()) { campoValor.focus(); return; }
-    if (!formulario.reportValidity()) return; // descrição, data e categoria
+    mensagemFormulario.textContent = '';
+    mensagemFormulario.className = 'mensagem-estado mensagem-formulario';
+    if (!valorValido()) {
+      mensagemFormulario.textContent = 'Revise o valor informado antes de salvar.';
+      mensagemFormulario.classList.add('erro');
+      campoValor.focus();
+      return;
+    }
+    if (!formulario.reportValidity()) {
+      mensagemFormulario.textContent = 'Confira a descrição, a data e a categoria.';
+      mensagemFormulario.classList.add('erro');
+      return;
+    }
 
     const dados = new FormData(formulario);
     const arquivo = campoComprovante.files[0];
@@ -52,10 +64,17 @@
       data: String(dados.get('data') || ''),
       categoria: String(dados.get('categoria') || ''),
       observacao: String(dados.get('observacao') || '').trim(),
-      comprovante: arquivo ? arquivo.name : '' // só o nome: o localStorage não comporta fotos
+      comprovante: arquivo ? arquivo.name : '', // Guarda o nome escolhido; o protótipo ainda não armazena o arquivo.
+      consultor: 'Gustavo Almeida',
+      situacao: 'Em revisão'
     });
 
-    localStorage.setItem(CHAVE_DESPESAS, JSON.stringify(despesas));
-    window.location.href = 'revisao.html';
+    try {
+      localStorage.setItem(CHAVE_DESPESAS, JSON.stringify(despesas));
+      window.location.href = 'revisao.html?estado=salvo';
+    } catch {
+      mensagemFormulario.textContent = 'Não foi possível salvar neste navegador. Tente novamente.';
+      mensagemFormulario.classList.add('erro');
+    }
   });
 })();

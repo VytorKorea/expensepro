@@ -10,11 +10,20 @@ function formatarReais(valor) {
   return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
-// Cria uma coluna da tabela com segurança, sem precisar escrever HTML no JavaScript.
-function criarColuna(texto) {
+// Cria uma coluna da tabela com segurança. O rótulo também identifica o dado no cartão móvel.
+function criarColuna(texto, rotulo) {
   const coluna = document.createElement("td");
   coluna.textContent = texto;
+  coluna.dataset.label = rotulo;
+  coluna.setAttribute("aria-label", rotulo);
   return coluna;
+}
+
+// As situações ficam coloridas no cartão de celular e na tabela do computador.
+function classeSituacao(situacao) {
+  if (situacao === "Aprovada") return "situacao-aprovada";
+  if (situacao === "Reembolsada") return "situacao-reembolsada";
+  return "situacao-revisao";
 }
 
 function mostrarDespesas() {
@@ -35,13 +44,23 @@ function mostrarDespesas() {
     const linha = document.createElement("tr");
     const dataFormatada = (despesa.data || "").split("-").reverse().join("/");
 
-    linha.appendChild(criarColuna(despesa.descricao));
-    linha.appendChild(criarColuna(despesa.categoria));
-    linha.appendChild(criarColuna(dataFormatada));
+    linha.appendChild(criarColuna(despesa.descricao, "Descrição"));
+    linha.appendChild(criarColuna(dataFormatada, "Data"));
+    linha.appendChild(criarColuna(despesa.categoria, "Categoria"));
 
-    const colunaValor = criarColuna(formatarReais(despesa.valor));
+    const colunaValor = criarColuna(formatarReais(despesa.valor), "Valor");
     colunaValor.className = "valor";
     linha.appendChild(colunaValor);
+
+    const colunaSituacao = document.createElement("td");
+    colunaSituacao.dataset.label = "Situação";
+    colunaSituacao.setAttribute("aria-label", "Situação");
+    const etiquetaSituacao = document.createElement("span");
+    const situacao = despesa.situacao || "Em revisão";
+    etiquetaSituacao.className = `situacao ${classeSituacao(situacao)}`;
+    etiquetaSituacao.textContent = situacao;
+    colunaSituacao.appendChild(etiquetaSituacao);
+    linha.appendChild(colunaSituacao);
 
     listaDespesas.appendChild(linha);
     total += Number(despesa.valor);

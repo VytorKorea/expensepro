@@ -37,7 +37,12 @@ function mostrarRelatorio() {
     const colunaValor = document.createElement("td");
 
     colunaCategoria.textContent = categoria;
+    // Os rótulos permitem que a linha vire um cartão no layout móvel.
+    colunaCategoria.dataset.label = "Categoria";
+    colunaCategoria.setAttribute("aria-label", "Categoria");
     colunaValor.textContent = formatarReais(totais[categoria]);
+    colunaValor.dataset.label = "Total gasto";
+    colunaValor.setAttribute("aria-label", "Total gasto");
     colunaValor.className = "valor";
     linha.appendChild(colunaCategoria);
     linha.appendChild(colunaValor);

@@ -12,11 +12,15 @@
   <header class="topo">
     <a href="../index.html"><img class="logo" src="../img/logo.png" alt="ExpensePro"></a>
     <nav class="navegacao" aria-label="Navegação principal">
-      <a class="ativo" href="minhas-despesas.html" aria-current="page">Despesas</a>
-      <a href="revisao.html">Revisão</a>
-      <a href="relatorios.html">Relatórios</a>
+      <a class="ativo" href="minhas-despesas.html" aria-current="page">Consultor</a>
+      <a href="revisao.html">Financeiro</a>
+      <a href="relatorios.html">Diretoria</a>
     </nav>
-    <a class="acao-nova" href="nova-despesa.html"><span aria-hidden="true">＋</span> Nova despesa</a>
+    <div class="perfil-usuario" aria-label="Perfil de demonstração">
+      <strong><span class="perfil-nome">Gustavo Almeida</span><span class="separador-perfil"> • </span><span>Consultor</span></strong>
+      <span class="ambiente-perfil">Ambiente de demonstração</span>
+    </div>
+    <a class="acao-nova" href="nova-despesa.html"><span aria-hidden="true">＋</span><span class="texto-acao">Nova despesa</span></a>
   </header>
 
   <main class="pagina-despesas">
@@ -58,9 +62,10 @@
           <thead>
             <tr>
               <th>Descrição</th>
-              <th>Categoria</th>
               <th>Data</th>
+              <th>Categoria</th>
               <th class="valor">Valor</th>
+              <th>Situação</th>
             </tr>
           </thead>
           <tbody id="listaDespesas"></tbody>

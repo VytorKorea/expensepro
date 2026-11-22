@@ -6,6 +6,8 @@
   --rev-suave: #667085;
   --rev-borda: #e5e7eb;
   --rev-fundo: #f9fafb;
+  --fonte-titulos: Montserrat, "Segoe UI", Arial, sans-serif;
+  --fonte-interface: "IBM Plex Sans", Inter, "Segoe UI", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -14,7 +16,7 @@ body {
   margin: 0;
   background: var(--rev-fundo);
   color: var(--rev-texto);
-  font-family: Arial, sans-serif;
+  font-family: var(--fonte-interface);
 }
 
 .topo {
@@ -45,6 +47,7 @@ main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
   background: white;
 }
 
+h1, h2 { font-family: var(--fonte-titulos); }
 h2 { margin-top: 0; color: var(--rev-azul); }
 
 label { display: block; margin: 1rem 0 .35rem; }
@@ -117,13 +120,52 @@ th { background: var(--rev-azul); color: white; }
 }
 .botao-secundario:hover { background: #f9fafb; }
 
-.acao-nova span { font-size: 20px; line-height: 1; }
+.acao-nova > span:first-child { font-size: 20px; line-height: 1; }
+
+/* Perfil visível do protótipo; identifica a área de demonstração atual. */
+.perfil-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: max-content;
+  margin-left: auto;
+  color: var(--rev-texto);
+  font-size: 13px;
+  text-align: right;
+}
+.perfil-usuario strong { font-size: 14px; font-weight: 650; }
+.ambiente-perfil { color: var(--rev-suave); font-size: 12px; }
+
+/* Foco visível e mensagens dos estados do formulário e da lista. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+.mensagem-estado {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.mensagem-estado:empty { display: none; }
+.mensagem-estado.sucesso { border-color: #a6f4c5; background: #ecfdf3; color: #027a48; }
+.mensagem-estado.erro { border-color: #fecdca; background: #fef3f2; color: #b42318; }
+.mensagem-estado.aviso { border-color: #fedf89; background: #fffaeb; color: var(--rev-ambar); }
+
+/* As cores da situação seguem a paleta descrita nos protótipos. */
+.situacao { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 10px; border: 1px solid; border-radius: 8px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.situacao-revisao { border-color: var(--rev-ambar); background: #fffaeb; color: var(--rev-ambar); }
+.situacao-aprovada, .situacao-reembolsada { border-color: #6ce9a6; background: #ecfdf3; color: #027a48; }
 
 @media (max-width: 900px) {
   .topo { min-height: 82px; flex-wrap: wrap; gap: 10px 18px; padding: 14px 24px; }
+  .perfil-usuario { order: 1; margin-left: auto; }
+  .acao-nova { order: 2; margin-left: 0; }
   .navegacao { order: 3; width: 100%; justify-content: flex-start; gap: 4px; overflow-x: auto; }
   .navegacao a { min-width: auto; padding: 9px 13px; font-size: 13px; }
-  .acao-nova { margin-left: auto; min-height: 39px; padding: 0 12px; font-size: 13px; }
+  .acao-nova { min-height: 39px; padding: 0 12px; font-size: 13px; }
 }
 
 @media (max-width: 600px) {
@@ -131,4 +173,9 @@ th { background: var(--rev-azul); color: white; }
   .logo { width: 180px; }
   .navegacao { margin: 0 -2px; }
   .navegacao a { padding: 8px 11px; }
+  .perfil-usuario { font-size: 12px; }
+  .perfil-usuario strong { font-size: 12px; }
+  .perfil-nome, .separador-perfil, .ambiente-perfil, .texto-acao { display: none; }
+  .acao-nova { width: 42px; min-width: 42px; padding: 0; }
+  .acao-nova > span:first-child { margin: 0; }
 }

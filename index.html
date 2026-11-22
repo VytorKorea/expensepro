@@ -11,11 +11,15 @@
   <header class="topo">
     <a href="index.html"><img class="logo" src="img/logo.png" alt="ExpensePro"></a>
     <nav class="navegacao" aria-label="Áreas do sistema">
-      <a href="pages/minhas-despesas.html">Despesas</a>
+      <a class="ativo" href="pages/minhas-despesas.html" aria-current="page">Consultor</a>
       <a href="pages/revisao.html">Financeiro</a>
       <a href="pages/relatorios.html">Diretoria</a>
     </nav>
-    <a class="acao-nova" href="pages/nova-despesa.html"><span>+</span> Nova despesa</a>
+    <div class="perfil-usuario" aria-label="Perfil de demonstração">
+      <strong><span class="perfil-nome">Gustavo Almeida</span><span class="separador-perfil"> • </span><span>Consultor</span></strong>
+      <span class="ambiente-perfil">Ambiente de demonstração</span>
+    </div>
+    <a class="acao-nova" href="pages/nova-despesa.html"><span aria-hidden="true">＋</span><span class="texto-acao">Nova despesa</span></a>
   </header>
 
   <main class="inicio">
@@ -24,7 +28,7 @@
       <p>Seus lançamentos em um só lugar.</p>
     </section>
 
-    <section aria-label="Resumo do mês">
+    <section class="resumo-inicial" aria-label="Resumo do mês">
       <article class="painel">
         <h2>Total do mês</h2>
         <p>R$ 674,70</p>

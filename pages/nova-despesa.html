@@ -11,10 +11,14 @@
   <header class="topo">
     <a href="../index.html"><img class="logo" src="../img/logo.png" alt="ExpensePro"></a>
     <nav class="navegacao" aria-label="Navegação principal">
-      <a class="ativo" href="minhas-despesas.html" aria-current="page">Despesas</a>
-      <a href="revisao.html">Revisão</a>
-      <a href="relatorios.html">Relatórios</a>
+      <a class="ativo" href="minhas-despesas.html" aria-current="page">Consultor</a>
+      <a href="revisao.html">Financeiro</a>
+      <a href="relatorios.html">Diretoria</a>
     </nav>
+    <div class="perfil-usuario" aria-label="Perfil de demonstração">
+      <strong><span class="perfil-nome">Gustavo Almeida</span><span class="separador-perfil"> • </span><span>Consultor</span></strong>
+      <span class="ambiente-perfil">Ambiente de demonstração</span>
+    </div>
   </header>
 
   <main class="conteudo-despesa">
@@ -63,6 +67,7 @@
             <span class="comprovante-detalhe">Foto ou PDF da nota fiscal</span>
           </label>
         </section>
+        <p class="mensagem-estado mensagem-formulario" id="mensagem-formulario" role="status" aria-live="polite"></p>
 
         <div class="acoes-form">
           <button class="botao-primario" type="submit">Salvar despesa</button>

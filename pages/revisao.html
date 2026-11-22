@@ -12,11 +12,14 @@
   <header class="topo">
     <a href="../index.html"><img class="logo" src="../img/logo.png" alt="ExpensePro"></a>
     <nav class="navegacao" aria-label="Navegação principal">
-      <a href="minhas-despesas.html">Despesas</a>
-      <a class="ativo" href="revisao.html" aria-current="page">Revisão</a>
-      <a href="relatorios.html">Relatórios</a>
+      <a href="minhas-despesas.html">Consultor</a>
+      <a class="ativo" href="revisao.html" aria-current="page">Financeiro</a>
+      <a href="relatorios.html">Diretoria</a>
     </nav>
-    <a class="acao-nova" href="nova-despesa.html"><span aria-hidden="true">＋</span> Nova despesa</a>
+    <div class="perfil-usuario" aria-label="Perfil de demonstração">
+      <strong><span class="perfil-nome">Márcia Costa</span><span class="separador-perfil"> • </span><span>Financeiro</span></strong>
+      <span class="ambiente-perfil">Ambiente de demonstração</span>
+    </div>
   </header>
 
   <main class="conteudo-revisao">
@@ -61,7 +64,7 @@
       </form>
       <div class="tabela-rolagem">
         <table>
-          <thead><tr><th scope="col">DESCRIÇÃO</th><th scope="col">DATA</th><th scope="col">CATEGORIA</th><th scope="col">VALOR</th><th scope="col">AÇÕES</th></tr></thead>
+          <thead><tr><th scope="col">DESCRIÇÃO</th><th scope="col">CONSULTOR</th><th scope="col">DATA</th><th scope="col">CATEGORIA</th><th scope="col">VALOR</th><th scope="col">SITUAÇÃO</th><th scope="col">AÇÕES</th></tr></thead>
           <tbody id="lista-despesas"></tbody>
         </table>
       </div>
