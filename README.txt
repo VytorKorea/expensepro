@@ -194,25 +194,7 @@ LIMITAÇÕES CONHECIDAS
   autorização em um servidor. O estudo de caso não determina uma tecnologia
   específica de banco de dados.
 
-ANTES DA APRESENTAÇÃO
---------------------
 
-Como os dados ficam no navegador, cadastre alguns exemplos antes de apresentar.
-Na área Financeiro, aprove um lançamento; depois, marque outro como reembolsado.
-O relatório da Diretoria exibirá somente esses dois estados. A página inicial,
-a consulta do consultor, a revisão e o relatório usam os mesmos registros.
-Use apenas dados fictícios na demonstração.
-
-COMO ABRIR O PROJETO
---------------------
-
-Abra um terminal nesta pasta e inicie um servidor local:
-
-  python -m http.server
-
-Depois acesse no navegador:
-
-  http://localhost:8000
 
 Os arquivos podem ser editados diretamente. HTML define a estrutura da tela,
 CSS define a aparência e JavaScript controla os comportamentos.
