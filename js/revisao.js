@@ -12,35 +12,7 @@
   let temporizadorMensagem;
 
   function carregarDespesas() {
-    try {
-      const dados = JSON.parse(localStorage.getItem(CHAVE_DESPESAS) || '[]');
-      if (!Array.isArray(dados)) return [];
-
-      // Mantém os lançamentos antigos e completa os dois campos novos do protótipo.
-      let precisaSalvar = false;
-      const despesasComPerfil = dados.filter((item) => item && typeof item === 'object').map((item) => {
-        if (!item.consultor) {
-          item.consultor = 'Gustavo Almeida';
-          precisaSalvar = true;
-        }
-        if (!item.situacao) {
-          item.situacao = 'Em revisão';
-          precisaSalvar = true;
-        }
-        return item;
-      });
-
-      if (precisaSalvar) {
-        try {
-          localStorage.setItem(CHAVE_DESPESAS, JSON.stringify(despesasComPerfil));
-        } catch {
-          // A tela ainda pode exibir os registros se o navegador bloquear a gravação.
-        }
-      }
-      return despesasComPerfil;
-    } catch {
-      return [];
-    }
+    return ExpensePro.carregar(); // já completa consultor e situação
   }
 
   function salvarDespesas() {
@@ -72,21 +44,48 @@
   }
 
   function atualizarResumo() {
-    const total = despesas.reduce((soma, item) => soma + (Number(item.valor) || 0), 0);
-    const categorias = new Set(despesas.map((item) => item.categoria).filter(Boolean));
-    document.querySelector('#total-despesas').textContent = despesas.length.toLocaleString('pt-BR');
-    document.querySelector('#valor-total').textContent = formatarValor(total);
-    document.querySelector('#total-categorias').textContent = categorias.size.toLocaleString('pt-BR');
+    const mes = ExpensePro.mesAtual();
+    const doMes = despesas.filter((item) => String(item.data || '').startsWith(mes));
+    const pendentes = doMes.filter((item) => item.situacao === 'Em revisão');
+    const relevantes = doMes.filter((item) => ExpensePro.RELEVANTES.includes(item.situacao));
+
+    document.querySelector('#total-despesas').textContent = doMes.length.toLocaleString('pt-BR');
+    document.querySelector('#valor-total').textContent = `${formatarValor(ExpensePro.somar(doMes))} no período`;
+    document.querySelector('#total-pendentes').textContent = pendentes.length.toLocaleString('pt-BR');
+    document.querySelector('#valor-pendentes').textContent = `${formatarValor(ExpensePro.somar(pendentes))} para conferir`;
+    document.querySelector('#total-relevantes').textContent = relevantes.length.toLocaleString('pt-BR');
+    document.querySelector('#valor-relevantes').textContent = `${formatarValor(ExpensePro.somar(relevantes))} consolidados`;
+
+    const nomeMes = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    document.querySelector('#subtitulo-revisao').textContent = `${nomeMes.charAt(0).toUpperCase()}${nomeMes.slice(1)} • Visão de toda a empresa`;
   }
 
   function obterFiltradas() {
     const busca = document.querySelector('#filtro-busca').value.trim().toLocaleLowerCase('pt-BR');
     const categoria = document.querySelector('#filtro-categoria').value;
-    const data = document.querySelector('#filtro-data').value;
+    const consultor = document.querySelector('#filtro-consultor').value;
+    const situacao = document.querySelector('#filtro-situacao').value;
+    const inicio = document.querySelector('#filtro-data-inicial').value;
+    const fim = document.querySelector('#filtro-data-final').value;
     return despesas.filter((item) => {
       const correspondeBusca = !busca || `${item.descricao || ''} ${item.observacao || ''}`.toLocaleLowerCase('pt-BR').includes(busca);
-      return correspondeBusca && (!categoria || item.categoria === categoria) && (!data || item.data === data);
+      const data = item.data || '';
+      return correspondeBusca
+        && (!categoria || item.categoria === categoria)
+        && (!consultor || item.consultor === consultor)
+        && (!situacao || item.situacao === situacao)
+        && (!inicio || data >= inicio)
+        && (!fim || data <= fim);
     }).sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+  }
+
+  // Monta a lista de consultores a partir dos lançamentos existentes.
+  function preencherConsultores() {
+    const campo = document.querySelector('#filtro-consultor');
+    const atual = campo.value;
+    const nomes = [...new Set(despesas.map((item) => item.consultor))].sort();
+    campo.innerHTML = '<option value="">Todos os consultores</option>' + nomes.map((nome) => `<option>${escapar(nome)}</option>`).join('');
+    campo.value = atual;
   }
 
   function desenharLista() {
@@ -96,6 +95,11 @@
     // Os rótulos de coluna são reaproveitados pelo layout de cartões no celular.
     lista.innerHTML = filtradas.map((item) => {
       const situacao = item.situacao || 'Em revisão';
+      const acaoSituacao = situacao === 'Em revisão'
+        ? `<button class="botao-situacao" type="button" data-id="${escapar(item.id)}" data-situacao="Aprovada">Aprovar</button>`
+        : situacao === 'Aprovada'
+          ? `<button class="botao-situacao" type="button" data-id="${escapar(item.id)}" data-situacao="Reembolsada">Reembolsar</button>`
+          : '';
       return `
       <tr>
         <td data-label="Descrição" aria-label="Descrição"><span class="descricao-despesa">${escapar(item.descricao || 'Despesa sem descrição')}</span>${item.observacao ? `<span class="subdescricao">${escapar(item.observacao)}</span>` : ''}</td>
@@ -104,7 +108,7 @@
         <td data-label="Categoria" aria-label="Categoria"><span class="categoria-tag">${escapar(item.categoria || 'Sem categoria')}</span></td>
         <td data-label="Valor" aria-label="Valor"><span class="valor-despesa">${formatarValor(item.valor)}</span></td>
         <td data-label="Situação" aria-label="Situação"><span class="situacao ${classeSituacao(situacao)}">${escapar(situacao)}</span></td>
-        <td data-label="Ações" aria-label="Ações"><div class="acoes-linha"><button class="botao-icone" type="button" data-editar="${escapar(item.id)}" aria-label="Corrigir ${escapar(item.descricao || 'despesa')}" title="Corrigir">✎</button><button class="botao-icone excluir" type="button" data-excluir="${escapar(item.id)}" aria-label="Excluir ${escapar(item.descricao || 'despesa')}" title="Excluir">⌫</button></div></td>
+        <td data-label="Ações" aria-label="Ações"><div class="acoes-linha">${acaoSituacao}<button class="botao-icone" type="button" data-editar="${escapar(item.id)}" aria-label="Corrigir ${escapar(item.descricao || 'despesa')}" title="Corrigir">✎</button><button class="botao-icone excluir" type="button" data-excluir="${escapar(item.id)}" aria-label="Excluir ${escapar(item.descricao || 'despesa')}" title="Excluir">⌫</button></div></td>
       </tr>`;
     }).join('');
     atualizarResumo();
@@ -140,6 +144,17 @@
     if (excluir) {
       idPendenteExclusao = excluir.dataset.excluir;
       dialogExclusao.showModal();
+    }
+    const mudar = evento.target.closest('[data-situacao]');
+    if (mudar) {
+      const despesa = despesas.find((item) => String(item.id) === String(mudar.dataset.id));
+      if (despesa) {
+        despesa.situacao = mudar.dataset.situacao;
+        salvarDespesas();
+        desenharLista();
+        avisar(`Despesa marcada como ${despesa.situacao.toLowerCase()}.`);
+      }
+    
     }
   });
 
@@ -180,10 +195,12 @@
   window.addEventListener('storage', (evento) => {
     if (evento.key === CHAVE_DESPESAS) {
       despesas = carregarDespesas();
+      preencherConsultores();
       desenharLista();
     }
   });
 
+  preencherConsultores();
   desenharLista();
 
   // A tela de cadastro volta para cá depois de salvar uma nova despesa.

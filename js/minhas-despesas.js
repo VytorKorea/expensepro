@@ -1,14 +1,13 @@
-// TODO: mostrar despesas e aplicar os filtros por categoria e data.
-const despesas = JSON.parse(localStorage.getItem("expensepro-despesas") || "[]");
+// Tela do consultor: cartões do mês, filtros e lista. Os dados vêm de dados.js.
+const despesas = ExpensePro.carregar().filter(function (despesa) {
+  return despesa.consultor === ExpensePro.CONSULTOR_ATUAL;
+});
+const formatarReais = ExpensePro.reais;
 
 const listaDespesas = document.getElementById("listaDespesas");
 const filtroCategoria = document.getElementById("filtroCategoria");
-const filtroData = document.getElementById("filtroData");
-
-// Formata os números para reais (exemplo: R$ 25,50).
-function formatarReais(valor) {
-  return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
+const filtroDataInicial = document.getElementById("filtroDataInicial");
+const filtroDataFinal = document.getElementById("filtroDataFinal");
 
 // Cria uma coluna da tabela com segurança. O rótulo também identifica o dado no cartão móvel.
 function criarColuna(texto, rotulo) {
@@ -26,15 +25,37 @@ function classeSituacao(situacao) {
   return "situacao-revisao";
 }
 
+function preencherCartao(prefixo, lista, singular, plural, vazio) {
+  document.getElementById(prefixo + "Valor").textContent = formatarReais(ExpensePro.somar(lista));
+  document.getElementById(prefixo + "Detalhe").textContent =
+    lista.length === 0 ? vazio : lista.length + " " + (lista.length === 1 ? singular : plural);
+}
+
+// Os cartões mostram sempre o mês atual; não mudam com os filtros.
+function atualizarResumos() {
+  const mes = ExpensePro.mesAtual();
+  const doMes = despesas.filter(function (d) { return (d.data || "").startsWith(mes); });
+  const porSituacao = function (nome) { return doMes.filter(function (d) { return d.situacao === nome; }); };
+
+  preencherCartao("total", doMes, "despesa registrada", "despesas registradas", "Nenhuma despesa no mês");
+  preencherCartao("revisao", porSituacao("Em revisão"), "lançamento aguardando análise", "lançamentos aguardando análise", "Nenhum lançamento pendente");
+  preencherCartao("aprovadas", porSituacao("Aprovada"), "despesa pronta para reembolso", "despesas prontas para reembolso", "Nenhuma despesa aprovada");
+  preencherCartao("reembolsadas", porSituacao("Reembolsada"), "despesa concluída", "despesas concluídas", "Nenhuma despesa reembolsada");
+}
+
 function mostrarDespesas() {
   const categoria = filtroCategoria.value;
-  const data = filtroData.value;
+  const inicio = filtroDataInicial.value;
+  const fim = filtroDataFinal.value;
 
-  // Mantém a despesa se ela corresponder aos dois filtros escolhidos.
+  // Mantém a despesa se ela corresponder a todos os filtros escolhidos.
   const filtradas = despesas.filter(function (despesa) {
     const categoriaCorreta = categoria === "" || despesa.categoria === categoria;
-    const dataCorreta = data === "" || despesa.data === data;
-    return categoriaCorreta && dataCorreta;
+    const depoisDoInicio = inicio === "" || despesa.data >= inicio;
+    const antesDoFim = fim === "" || despesa.data <= fim;
+    return categoriaCorreta && depoisDoInicio && antesDoFim;
+  }).sort(function (a, b) {
+    return String(b.data).localeCompare(String(a.data));
   });
 
   listaDespesas.textContent = ""; // Remove as linhas anteriores antes de redesenhar.
@@ -71,14 +92,14 @@ function mostrarDespesas() {
   document.getElementById("mensagemVazia").hidden = filtradas.length > 0;
 }
 
-// Toda mudança de filtro redesenha a tabela.
-filtroCategoria.addEventListener("change", mostrarDespesas);
-filtroData.addEventListener("change", mostrarDespesas);
+document.getElementById("aplicarFiltros").addEventListener("click", mostrarDespesas);
 
 document.getElementById("limparFiltros").addEventListener("click", function () {
   filtroCategoria.value = "";
-  filtroData.value = "";
+  filtroDataInicial.value = "";
+  filtroDataFinal.value = "";
   mostrarDespesas();
 });
 
 mostrarDespesas(); // Mostra as despesas ao abrir a página.
+atualizarResumos();

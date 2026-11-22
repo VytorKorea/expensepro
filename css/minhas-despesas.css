@@ -7,14 +7,13 @@
 }
 
 .pagina-despesas .titulo-pagina { margin-bottom: 24px; }
-.pagina-despesas .identificador { margin: 0 0 7px; color: var(--rev-verde); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
 .pagina-despesas h1 { margin: 0; color: var(--rev-azul); font-size: clamp(27px, 3vw, 34px); }
 .pagina-despesas .titulo-pagina p:last-child { margin: 8px 0 0; color: var(--rev-suave); }
-
 .pagina-despesas .painel { margin-bottom: 18px; border-color: var(--rev-borda); border-radius: 10px; }
-.grupo-filtros { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(180px, 1fr) auto; gap: 16px; align-items: end; }
+.grupo-filtros { display: grid; grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 1fr) minmax(150px, 1fr) auto; gap: 16px; align-items: end; }
 .grupo-filtros label { margin: 0; color: var(--rev-texto); font-size: 13px; font-weight: 600; }
 .grupo-filtros button { min-height: 42px; margin: 0; white-space: nowrap; }
+.acoes-filtro { display: flex; gap: 10px; }
 .cabecalho-lista { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .cabecalho-lista h2 { margin: 0; }
 .cabecalho-lista strong { color: var(--rev-suave); font-size: 13px; }
@@ -22,9 +21,6 @@
 .area-tabela table { min-width: 560px; }
 .area-tabela th { background: #eff4ff; color: var(--rev-azul); }
 .area-tabela .valor { text-align: right; }
-/* Mantém a lista de desktop como estava; a situação entra no cartão do celular. */
-.pagina-despesas th:last-child,
-.pagina-despesas td[data-label="Situação"] { display: none; }
 .mensagem-vazia { padding: 22px 0; color: var(--rev-suave); text-align: center; }
 .mensagem-vazia[hidden] { display: none; }
 .rodape-lista { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rev-borda); }
@@ -33,14 +29,14 @@
 @media (max-width: 760px) {
   .pagina-despesas { width: min(100% - 40px, 680px); margin-top: 24px; }
   .grupo-filtros { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .grupo-filtros button { grid-column: 1 / -1; justify-self: start; }
+  .grupo-filtros label:first-child, .acoes-filtro { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
   .pagina-despesas { width: calc(100% - 32px); margin: 20px auto 40px; }
   .pagina-despesas .painel { padding: 16px; }
-  .grupo-filtros { grid-template-columns: 1fr; }
-  .grupo-filtros button { width: 100%; }
+  .grupo-filtros { grid-template-columns: 1fr 1fr; }
+  .acoes-filtro button { flex: 1; }
   .cabecalho-lista { align-items: flex-start; }
   .rodape-lista { font-size: 13px; }
 
@@ -59,3 +55,12 @@
   .area-tabela tbody td[data-label="Valor"] { grid-column: 1; grid-row: 3; text-align: left; }
   .area-tabela tbody td[data-label="Situação"] { display: block; grid-column: 2; grid-row: 3; justify-self: end; align-self: center; }
 }
+
+.resumo-consultor { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 22px; }
+.cartao-mes { padding: 20px 22px; border: 1px solid var(--rev-borda); border-radius: 10px; background: #fff; }
+.cartao-mes span { display: block; color: var(--rev-suave); font-size: 14px; }
+.cartao-mes strong { display: block; margin: 8px 0 6px; color: #1f2937; font-size: 28px; }
+.cartao-mes strong.positivo { color: var(--rev-verde); }
+.cartao-mes small { color: var(--rev-suave); font-size: 13px; }
+@media (max-width: 900px) { .resumo-consultor { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .resumo-consultor { gap: 10px; } .cartao-mes { padding: 15px; } .cartao-mes strong { font-size: 22px; } }

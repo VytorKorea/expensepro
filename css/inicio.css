@@ -8,7 +8,7 @@
   color: var(--rev-azul);
   text-decoration: none;
 }
-.menu a:hover { border-color: var(--verde); }
+.menu a:hover { border-color: var(--rev-verde); }
 
 /* Os quatro resumos da página inicial ficam em cartões no celular. */
 .resumo-inicial { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

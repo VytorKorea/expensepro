@@ -6,6 +6,7 @@
   <title>Relatório por categoria | ExpensePro</title>
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/relatorios.css">
+  <script src="../js/dados.js" defer></script>
   <script src="../js/relatorios.js" defer></script>
 </head>
 <body>
@@ -23,43 +24,58 @@
   </header>
   <main class="pagina-relatorios">
     <p class="identificador">CONTROLE FINANCEIRO</p>
-    <h1>Relatório por categoria</h1>
-    <p class="subtitulo">Veja quanto foi gasto em cada categoria.</p>
+    <h1>Relatório mensal</h1>
+    <p class="subtitulo">Consolidado por categoria.</p>
 
     <div class="filtro-periodo">
       <label for="periodo">Filtrar por mês (opcional)</label>
       <input type="month" id="periodo">
     </div>
 
-    <div class="indicadores">
-      <section class="indicador">
-        <span>Total de despesas</span>
-        <strong id="totalGeral">R$ 0,00</strong>
-      </section>
-      <section class="indicador">
-        <span>Categorias com gastos</span>
-        <strong id="quantidadeCategorias">0</strong>
-      </section>
-    </div>
-
-    <section class="painel-relatorio">
-      <h2>Resumo dos gastos</h2>
-      <div class="area-tabela">
-        <table>
-          <thead>
-            <tr>
-              <th>Categoria</th>
-              <th class="valor">Total gasto</th>
-            </tr>
-          </thead>
-          <tbody id="tabelaRelatorio"></tbody>
-        </table>
-      </div>
-      <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhuma despesa cadastrada.</p>
-      <p class="rodape">Os valores são calculados a partir das despesas cadastradas.</p>
+     <section class="aviso-relevantes">
+      <strong>Somente despesas relevantes</strong>
+      <p id="textoRelevantes">0 despesas aprovadas ou reembolsadas. Despesas em revisão não entram neste total.</p>
     </section>
 
-    <a class="link-consulta" href="minhas-despesas.html">← Consultar despesas</a>
+    <div class="layout-relatorio">
+      <section class="painel-relatorio">
+        <div class="area-tabela">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Despesas</th>
+                <th class="valor">Valor consolidado</th>
+                <th class="valor">Participação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaRelatorio"></tbody>
+            <tfoot>
+              <tr>
+                <td>Total</td>
+                <td id="totalQuantidade">0</td>
+                <td class="valor" id="totalGeral">R$ 0,00</td>
+                <td class="valor" id="totalPercentual">0,00%</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p id="mensagemVazia" class="mensagem-vazia" hidden>Nenhuma despesa aprovada ou reembolsada neste período.</p>
+      </section>
+
+      <aside class="painel-fechamento">
+        <h2>Fechamento em 1 dia útil</h2>
+        <ul>
+          <li>✓ Período conferido</li>
+          <li>✓ Categorias consolidadas</li>
+          <li>✓ Apenas despesas relevantes</li>
+          <li id="textoPendencias">• Nenhuma pendência fora do relatório</li>
+        </ul>
+        <a class="botao-secundario botao-largo" href="revisao.html">Revisar pendências</a>
+      </aside>
+    </div>
+
+    <a class="link-consulta" href="revisao.html">← Revisão de despesas</a>
   </main>
 </body>
 </html>

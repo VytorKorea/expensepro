@@ -1,10 +1,5 @@
 /* Página de relatórios — segue a paleta azul e verde da ExpensePro. */
-body { margin: 0; background: #f9fafb; color: #374151; font-family: var(--fonte-interface); }
-* { box-sizing: border-box; }
-.marca { text-decoration: none; color: #fff; font-size: 23px; font-weight: 800; }
-.marca span { color: #86efac; }
-.voltar { color: #fff; text-decoration: none; font-size: 14px; }
-.pagina-relatorios { max-width: 1040px; margin: 35px auto; padding: 0 20px 45px; }
+.pagina-relatorios { width: min(1344px, calc(100% - 64px)); max-width: none; margin: 32px auto; padding: 0 0 45px; }
 .identificador { font-size: 12px; font-weight: bold; color: #059669; letter-spacing: 1.5px; }
 h1 { color: #1e3a8a; font-size: 30px; margin: 7px 0; }
 h2 { color: #1e3a8a; font-size: 18px; margin: 0 0 20px; }
@@ -30,13 +25,25 @@ th, td { padding: 16px 12px; border-bottom: 1px solid #e5e7eb; }
   .filtro-periodo { max-width: none; }
   .area-tabela thead { display: none; }
   .area-tabela tbody { display: grid; gap: 8px; }
-  .area-tabela tbody tr { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
+  .area-tabela tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 15px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
   .area-tabela tbody td { padding: 0; border: 0; }
   .area-tabela tbody td[data-label="Categoria"] { font-weight: 650; }
-  .area-tabela tbody td[data-label="Total gasto"] { white-space: nowrap; }
+  .area-tabela tbody td[data-label="Despesas"], .area-tabela tbody td[data-label="Participação"] { color: #6b7280; font-size: 13px; }
+  .area-tabela tbody td[data-label="Valor consolidado"], .area-tabela tbody td[data-label="Participação"] { text-align: right; white-space: nowrap; }
+  .area-tabela tfoot tr { display: flex; justify-content: space-between; gap: 12px; padding: 14px 15px; }
+  .area-tabela tfoot td { padding: 0; border: 0; }
 }
 
 /* Filtro mensal solicitado na estrutura original do projeto. */
 .filtro-periodo { max-width: 290px; margin-bottom: 22px; }
 .filtro-periodo label { display: block; margin-bottom: 8px; font-weight: bold; color: #1e3a8a; }
 .filtro-periodo input { width: 100%; padding: 11px; border: 1px solid #d1d5db; border-radius: 8px; background: white; color: #374151; font: inherit; }
+
+.aviso-relevantes { margin-bottom: 22px; padding: 16px 20px; border: 1px solid #dbe4fb; border-radius: 10px; background: #eff4ff; color: var(--rev-azul); }
+.aviso-relevantes p { margin: 6px 0 0; font-size: 14px; }
+.layout-relatorio { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; margin-bottom: 22px; }
+.area-tabela tfoot td { border-bottom: 0; background: #eff4ff; color: var(--rev-azul); font-weight: 700; }
+.painel-fechamento { padding: 24px; border: 1px solid #e5e7eb; border-radius: 14px; background: #fff; }
+.painel-fechamento ul { margin: 0 0 24px; padding: 0; list-style: none; line-height: 2; }
+.botao-largo { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 8px; text-decoration: none; font-weight: 650; color: var(--rev-azul); }
+@media (max-width: 900px) { .layout-relatorio { grid-template-columns: 1fr; } }

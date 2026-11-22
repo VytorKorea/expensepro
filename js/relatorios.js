@@ -1,59 +1,71 @@
-// TODO: somar as despesas por categoria no período selecionado.
-// A mesma chave usada pelo cadastro do grupo.
-const despesas = JSON.parse(localStorage.getItem("expensepro-despesas") || "[]");
+// Relatório mensal da diretoria. Os dados vêm de dados.js.
+const despesas = ExpensePro.carregar();
 const campoPeriodo = document.getElementById("periodo");
 const tabela = document.getElementById("tabelaRelatorio");
+const formatarReais = ExpensePro.reais;
 
-function formatarReais(valor) {
-  return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+function formatarPercentual(valor) {
+  return valor.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+}
+
+// Os rótulos permitem que a linha vire um cartão no celular.
+function criarColuna(texto, rotulo) {
+  const coluna = document.createElement("td");
+  coluna.textContent = texto;
+  coluna.dataset.label = rotulo;
+  coluna.setAttribute("aria-label", rotulo);
+  return coluna;
 }
 
 function mostrarRelatorio() {
   const periodo = campoPeriodo.value; // Exemplo: "2026-11"
-  const totais = {};
-  let totalGeral = 0;
-  tabela.textContent = ""; // Apaga as linhas antigas.
+  tabela.textContent = "";
 
-  // Se não escolher um mês, mostra as despesas de todos os meses.
-  const selecionadas = despesas.filter(function (despesa) {
-    return periodo === "" || despesa.data.startsWith(periodo);
+  const doPeriodo = despesas.filter((d) => periodo === "" || (d.data || "").startsWith(periodo));
+  // Só entram despesas aprovadas ou reembolsadas; as "Em revisão" ficam de fora.
+  const selecionadas = doPeriodo.filter((d) => ExpensePro.RELEVANTES.includes(d.situacao));
+  const pendentes = doPeriodo.length - selecionadas.length;
+  const totalGeral = ExpensePro.somar(selecionadas);
+
+  // Agrupa por categoria: quantidade e valor.
+  const grupos = {};
+  selecionadas.forEach((d) => {
+    const categoria = d.categoria || "Sem categoria";
+    if (!grupos[categoria]) grupos[categoria] = { quantidade: 0, valor: 0 };
+    grupos[categoria].quantidade++;
+    grupos[categoria].valor += Number(d.valor) || 0;
   });
 
-  // Soma o valor das despesas de cada categoria.
-  selecionadas.forEach(function (despesa) {
-    const categoria = despesa.categoria;
-    const valor = Number(despesa.valor);
-    if (!totais[categoria]) {
-      totais[categoria] = 0;
-    }
-    totais[categoria] += valor;
-    totalGeral += valor;
-  });
+  // Maior valor primeiro, como no protótipo.
+  Object.keys(grupos)
+    .sort((a, b) => grupos[b].valor - grupos[a].valor)
+    .forEach((categoria) => {
+      const grupo = grupos[categoria];
+      const percentual = totalGeral > 0 ? (grupo.valor / totalGeral) * 100 : 0;
+      const colunaValor = criarColuna(formatarReais(grupo.valor), "Valor consolidado");
+      const colunaPercentual = criarColuna(formatarPercentual(percentual), "Participação");
+      colunaValor.className = "valor";
+      colunaPercentual.className = "valor";
 
-  let quantidadeCategorias = 0;
-  for (const categoria in totais) {
-    const linha = document.createElement("tr");
-    const colunaCategoria = document.createElement("td");
-    const colunaValor = document.createElement("td");
+      const linha = document.createElement("tr");
+      linha.appendChild(criarColuna(categoria, "Categoria"));
+      linha.appendChild(criarColuna(grupo.quantidade, "Despesas"));
+      linha.appendChild(colunaValor);
+      linha.appendChild(colunaPercentual);
+      tabela.appendChild(linha);
+    });
 
-    colunaCategoria.textContent = categoria;
-    // Os rótulos permitem que a linha vire um cartão no layout móvel.
-    colunaCategoria.dataset.label = "Categoria";
-    colunaCategoria.setAttribute("aria-label", "Categoria");
-    colunaValor.textContent = formatarReais(totais[categoria]);
-    colunaValor.dataset.label = "Total gasto";
-    colunaValor.setAttribute("aria-label", "Total gasto");
-    colunaValor.className = "valor";
-    linha.appendChild(colunaCategoria);
-    linha.appendChild(colunaValor);
-    tabela.appendChild(linha);
-    quantidadeCategorias++;
-  }
-
+  document.getElementById("totalQuantidade").textContent = selecionadas.length;
   document.getElementById("totalGeral").textContent = formatarReais(totalGeral);
-  document.getElementById("quantidadeCategorias").textContent = quantidadeCategorias;
+  document.getElementById("totalPercentual").textContent = formatarPercentual(totalGeral > 0 ? 100 : 0);
+  document.getElementById("textoRelevantes").textContent =
+    selecionadas.length + " despesa(s) aprovada(s) ou reembolsada(s). Despesas em revisão não entram neste total.";
+  document.getElementById("textoPendencias").textContent = pendentes > 0
+    ? "• " + pendentes + " pendência(s) fora do relatório"
+    : "• Nenhuma pendência fora do relatório";
   document.getElementById("mensagemVazia").hidden = selecionadas.length > 0;
 }
 
+campoPeriodo.value = ExpensePro.mesAtual(); // abre já no mês atual, como no protótipo
 campoPeriodo.addEventListener("change", mostrarRelatorio);
 mostrarRelatorio();

@@ -6,6 +6,7 @@
   <title>Minhas despesas | ExpensePro</title>
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/minhas-despesas.css">
+  <script src="../js/dados.js" defer></script>
   <script src="../js/minhas-despesas.js" defer></script>
 </head>
 <body>
@@ -25,15 +26,33 @@
 
   <main class="pagina-despesas">
     <div class="titulo-pagina">
-      <div>
-        <p class="identificador">CONTROLE FINANCEIRO</p>
-        <h1>Minhas despesas</h1>
-        <p>Consulte seus lançamentos e encontre o que precisa.</p>
-      </div>
+      <h1>Minhas despesas</h1>
+      <p>Olá, Gustavo. Seus lançamentos em um só lugar.</p>
     </div>
 
+    <section class="resumo-consultor" aria-label="Resumo do mês">
+      <article class="cartao-mes">
+        <span>Total do mês</span>
+        <strong id="totalValor">R$ 0,00</strong>
+        <small id="totalDetalhe"></small>
+      </article>
+      <article class="cartao-mes">
+        <span>Em revisão</span>
+        <strong id="revisaoValor">R$ 0,00</strong>
+        <small id="revisaoDetalhe"></small>
+      </article>
+      <article class="cartao-mes">
+        <span>Aprovadas</span>
+        <strong class="positivo" id="aprovadasValor">R$ 0,00</strong>
+        <small id="aprovadasDetalhe"></small>
+      </article>
+      <article class="cartao-mes">
+        <span>Reembolsadas</span>
+        <strong id="reembolsadasValor">R$ 0,00</strong>
+        <small id="reembolsadasDetalhe"></small>
+      </article>
+    </section>
     <section class="painel" aria-label="Filtros de despesas">
-      <h2>Filtrar despesas</h2>
       <div class="grupo-filtros">
         <label for="filtroCategoria">Categoria
           <select id="filtroCategoria">
@@ -45,10 +64,16 @@
             <option value="Outros">Outros</option>
           </select>
         </label>
-        <label for="filtroData">Data
-          <input type="date" id="filtroData">
+        <label for="filtroDataInicial">Data inicial
+          <input type="date" id="filtroDataInicial">
         </label>
-        <button id="limparFiltros" type="button">Limpar filtros</button>
+        <label for="filtroDataFinal">Data final
+          <input type="date" id="filtroDataFinal">
+        </label>
+        <div class="acoes-filtro">
+          <button id="aplicarFiltros" class="botao-secundario" type="button">Aplicar filtros</button>
+          <button id="limparFiltros" class="botao-secundario" type="button">Limpar</button>
+        </div>
       </div>
     </section>
 

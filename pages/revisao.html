@@ -6,6 +6,7 @@
   <title>Revisão de despesas | ExpensePro</title>
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/revisao.css">
+  <script src="../js/dados.js" defer></script>
   <script src="../js/revisao.js" defer></script>
 </head>
 <body class="pagina-revisao">
@@ -28,26 +29,26 @@
       <div>
         <p class="sobretitulo">FINANCEIRO</p>
         <h1 id="titulo-revisao">Revisão de despesas</h1>
-        <p class="descricao-pagina">Confira os lançamentos e mantenha os registros atualizados.</p>
+        <p class="descricao-pagina" id="subtitulo-revisao"></p>
       </div>
-      <div class="periodo"><span class="ponto-verde"></span> Visão geral</div>
+      <a class="link-relatorio" href="relatorios.html">Relatório mensal →</a>
     </section>
 
-    <section class="resumo" aria-label="Resumo das despesas">
+     <section class="resumo" aria-label="Resumo das despesas">
       <article class="cartao-resumo">
-        <div class="resumo-rotulo"><span>Total de despesas</span><span class="icone-resumo azul" aria-hidden="true">▤</span></div>
+        <div class="resumo-rotulo"><span>Lançamentos no mês</span><span class="icone-resumo azul" aria-hidden="true">▤</span></div>
         <strong id="total-despesas">0</strong>
-        <span class="resumo-detalhe">lançamentos registrados</span>
+        <span class="resumo-detalhe" id="valor-total">R$ 0,00 no período</span>
       </article>
       <article class="cartao-resumo destaque-ambar">
-        <div class="resumo-rotulo"><span>Valor no período</span><span class="icone-resumo ambar" aria-hidden="true">R$</span></div>
-        <strong id="valor-total">R$ 0,00</strong>
-        <span class="resumo-detalhe">soma das despesas cadastradas</span>
+        <div class="resumo-rotulo"><span>Aguardando revisão</span><span class="icone-resumo ambar" aria-hidden="true">R$</span></div>
+        <strong id="total-pendentes">0</strong>
+        <span class="resumo-detalhe" id="valor-pendentes">R$ 0,00 para conferir</span>
       </article>
       <article class="cartao-resumo">
-        <div class="resumo-rotulo"><span>Categorias</span><span class="icone-resumo verde" aria-hidden="true">◷</span></div>
-        <strong id="total-categorias">0</strong>
-        <span class="resumo-detalhe">categorias com lançamentos</span>
+        <div class="resumo-rotulo"><span>Relevantes ao relatório</span><span class="icone-resumo verde" aria-hidden="true">◷</span></div>
+        <strong id="total-relevantes">0</strong>
+        <span class="resumo-detalhe" id="valor-relevantes">R$ 0,00 consolidados</span>
       </article>
     </section>
 
@@ -59,7 +60,10 @@
       <form class="filtros-revisao" id="form-filtros">
         <label class="campo-busca"><span class="sr-only">Buscar despesa</span><span aria-hidden="true">⌕</span><input id="filtro-busca" type="search" placeholder="Buscar por descrição..."></label>
         <label><span class="sr-only">Filtrar por categoria</span><select id="filtro-categoria"><option value="">Todas as categorias</option><option>Transporte</option><option>Hospedagem</option><option>Alimentação</option><option>Materiais</option></select></label>
-        <label><span class="sr-only">Filtrar por data</span><input id="filtro-data" type="date" aria-label="Filtrar por data"></label>
+        <label><span class="sr-only">Filtrar por consultor</span><select id="filtro-consultor"><option value="">Todos os consultores</option></select></label>
+        <label><span class="sr-only">Filtrar por situação</span><select id="filtro-situacao"><option value="">Todas as situações</option><option>Em revisão</option><option>Aprovada</option><option>Reembolsada</option></select></label>
+        <label><span class="rotulo-filtro">Data inicial</span><input id="filtro-data-inicial" type="date"></label>
+        <label><span class="rotulo-filtro">Data final</span><input id="filtro-data-final" type="date"></label>
         <button class="botao-limpar" type="reset">Limpar filtros</button>
       </form>
       <div class="tabela-rolagem">
