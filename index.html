@@ -6,6 +6,8 @@
   <title>ExpensePro</title>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/inicio.css">
+  <script src="js/dados.js" defer></script>
+  <script src="js/inicio.js" defer></script>
 </head>
 <body>
   <header class="topo">
@@ -31,23 +33,23 @@
     <section class="resumo-inicial" aria-label="Resumo do mês">
       <article class="painel">
         <h2>Total do mês</h2>
-        <p>R$ 674,70</p>
-        <p>3 despesas registradas</p>
+        <p id="totalValor">R$ 0,00</p>
+        <p id="totalDetalhe">0 despesas registradas</p>
       </article>
       <article class="painel">
         <h2>Em revisão</h2>
-        <p>R$ 0,00</p>
-        <p>Nenhum lançamento pendente</p>
+        <p id="revisaoValor">R$ 0,00</p>
+        <p id="revisaoDetalhe">Nenhum lançamento pendente</p>
       </article>
       <article class="painel">
         <h2>Aprovadas</h2>
-        <p>R$ 194,70</p>
-        <p>2 despesas prontas para reembolso</p>
+        <p id="aprovadasValor">R$ 0,00</p>
+        <p id="aprovadasDetalhe">Nenhuma despesa aprovada</p>
       </article>
       <article class="painel">
         <h2>Reembolsadas</h2>
-        <p>R$ 480,00</p>
-        <p>1 despesa concluída</p>
+        <p id="reembolsadasValor">R$ 0,00</p>
+        <p id="reembolsadasDetalhe">Nenhuma despesa reembolsada</p>
       </article>
     </section>
 
@@ -64,32 +66,10 @@
               <th>Situação</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Almoço em visita técnica</td>
-              <td>11/11/2026</td>
-              <td>Alimentação</td>
-              <td>R$ 64,90</td>
-              <td>Aprovada</td>
-            </tr>
-            <tr>
-              <td>Hotel · Belo Horizonte</td>
-              <td>10/11/2026</td>
-              <td>Hospedagem</td>
-              <td>R$ 480,00</td>
-              <td>Reembolsada</td>
-            </tr>
-            <tr>
-              <td>Materiais para workshop</td>
-              <td>09/11/2026</td>
-              <td>Materiais</td>
-              <td>R$ 129,80</td>
-              <td>Aprovada</td>
-            </tr>
-          </tbody>
+          <tbody id="listaDespesasRecentes"></tbody>
         </table>
       </div>
-      <p>Dados fictícios para demonstração.</p>
+      <p>Despesas recentes do perfil de demonstração.</p>
       <a href="pages/minhas-despesas.html">Ver todas as despesas</a>
     </section>
   </main>

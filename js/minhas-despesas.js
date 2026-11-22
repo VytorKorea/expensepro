@@ -103,3 +103,7 @@ document.getElementById("limparFiltros").addEventListener("click", function () {
 
 mostrarDespesas(); // Mostra as despesas ao abrir a página.
 atualizarResumos();
+
+if (new URLSearchParams(window.location.search).get("estado") === "salvo") {
+  document.getElementById("mensagemEstado").textContent = "Despesa registrada. Acompanhe a situação nesta lista.";
+}

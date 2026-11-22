@@ -71,7 +71,7 @@
 
     try {
       localStorage.setItem(CHAVE_DESPESAS, JSON.stringify(despesas));
-      window.location.href = 'revisao.html?estado=salvo';
+      window.location.href = 'minhas-despesas.html?estado=salvo';
     } catch {
       mensagemFormulario.textContent = 'Não foi possível salvar neste navegador. Tente novamente.';
       mensagemFormulario.classList.add('erro');

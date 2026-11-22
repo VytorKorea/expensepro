@@ -60,20 +60,22 @@ HISTÓRICO DO PROJETO
 
 4. Consulta e relatórios
    Nicolas implementou a consulta por categoria e data e o resumo dos gastos
-   por categoria, com filtro mensal.
+   por categoria, com filtro mensal. O relatório considera somente despesas
+   aprovadas ou reembolsadas.
 
 5. Referência do Figma e ajustes atuais
    O grupo enviou 38 SVGs com identidade visual, telas de consultor,
    financeiro e diretoria, versões móveis e estados da interface. A logo e
    a paleta foram comparadas com o estudo de caso. Foram acrescentados os
    perfis demonstrativos, os campos consultor e situacao, mensagens de erro
-   e sucesso e cartões para as listas em telas de celular.
+   e sucesso, cartões para as listas em telas de celular e resumos ligados
+   aos dados cadastrados.
 
 COMO O PROJETO ESTÁ ORGANIZADO
 -----------------------------
 
 index.html
-  Página de entrada e resumo de demonstração.
+  Página inicial com resumo mensal e despesas recentes do consultor atual.
 
 pages/nova-despesa.html
   Formulário para criar uma despesa.
@@ -98,14 +100,20 @@ css/revisao.css e css/relatorios.css
 js/nova-despesa.js
   Valida o formulário e salva um registro novo.
 
+js/dados.js
+  Reúne a leitura e as funções comuns para os dados das despesas.
+
+js/inicio.js
+  Atualiza os resumos mensais e mostra as três despesas mais recentes.
+
 js/minhas-despesas.js
   Lista despesas e aplica os filtros da tela do consultor.
 
 js/revisao.js
-  Busca, edita e exclui registros na tela do financeiro.
+  Busca, edita, aprova, reembolsa e exclui registros na tela do financeiro.
 
 js/relatorios.js
-  Agrupa e soma as despesas por categoria e mês.
+  Agrupa por categoria as despesas aprovadas ou reembolsadas no mês escolhido.
 
 img/logo.png
   Logomarca usada no cabeçalho.
@@ -153,21 +161,47 @@ Em telas estreitas, as listas de despesas, revisão e relatório aparecem como
 cartões para evitar a rolagem horizontal. Em telas maiores, continuam como
 tabelas. O formulário de nova despesa já tem regras próprias para celular.
 
-O QUE FALTA FAZER
------------------
+REQUISITOS DO ESTUDO DE CASO
+---------------------------
 
-As próximas mudanças combinadas pelo grupo são:
-- Atualizar a tela do consultor com resumos ligados aos dados reais e os
-  filtros previstos no protótipo.
-- Ampliar a revisão do financeiro com filtros por período, consultor e
-  situação, além das ações de revisão.
-- Ajustar o relatório da diretoria para mostrar somente despesas aprovadas
-  ou reembolsadas e incluir os totais e percentuais do protótipo.
+- Cadastro de despesas: implementado com descrição, valor em reais, data,
+  categoria, observação opcional e escolha de comprovante.
+- Consulta por categoria e período: implementada na área do consultor.
+- Revisão financeira: implementada com busca e filtros por categoria,
+  consultor, situação e período; permite corrigir, adicionar observação,
+  aprovar, marcar como reembolsada e excluir lançamentos.
+- Relatório da diretoria: implementado por mês e categoria, com quantidades,
+  valores e percentuais. Despesas em revisão ficam fora do relatório.
+- Uso em celular e computador: implementado com listas em cartões nas telas
+  estreitas e tabelas nas telas maiores.
+- Acesso restrito aos dados financeiros: ainda não implementado como controle
+  de segurança. Os perfis do cabeçalho são demonstrativos, não há login e os
+  dados são guardados no localStorage deste navegador. Portanto, este projeto
+  é um protótipo acadêmico, não um sistema seguro para dados financeiros reais.
 
-Também falta ligar os números fixos de demonstração do index.html aos dados
-salvos. Os perfis do cabeçalho são apenas referências visuais: não há login
-nem controle de acesso. O relatório atual soma as despesas cadastradas sem
-filtrar pela situação.
+LIMITAÇÕES CONHECIDAS
+--------------------
+
+- O comprovante guarda somente o nome do arquivo escolhido; o conteúdo do
+  arquivo não é enviado nem armazenado.
+- Os registros ficam no navegador atual e não são compartilhados entre
+  computadores ou usuários.
+- A meta de reembolso em até 7 dias aparece como referência, mas o sistema não
+  mede esse prazo.
+- As metas de manter menos de 2% de despesas na categoria errada e fechar o
+  relatório em 1 dia útil ainda não são medidas pelo protótipo.
+- Para restringir dados de verdade, seria necessário adicionar autenticação e
+  autorização em um servidor. O estudo de caso não determina uma tecnologia
+  específica de banco de dados.
+
+ANTES DA APRESENTAÇÃO
+--------------------
+
+Como os dados ficam no navegador, cadastre alguns exemplos antes de apresentar.
+Na área Financeiro, aprove um lançamento; depois, marque outro como reembolsado.
+O relatório da Diretoria exibirá somente esses dois estados. A página inicial,
+a consulta do consultor, a revisão e o relatório usam os mesmos registros.
+Use apenas dados fictícios na demonstração.
 
 COMO ABRIR O PROJETO
 --------------------

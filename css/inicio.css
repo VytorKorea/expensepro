@@ -10,7 +10,6 @@
 }
 .menu a:hover { border-color: var(--rev-verde); }
 
-/* Os quatro resumos da página inicial ficam em cartões no celular. */
 .resumo-inicial { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .resumo-inicial .painel { min-width: 0; }
 .inicio .area-tabela { overflow-x: auto; }
@@ -19,5 +18,15 @@
   .inicio { width: calc(100% - 32px); }
   .resumo-inicial { grid-template-columns: 1fr; gap: 10px; }
   .resumo-inicial .painel { padding: 16px; }
-  .inicio .area-tabela table { min-width: 560px; }
+  .inicio .area-tabela table { min-width: 0; }
+  .inicio .area-tabela thead { display: none; }
+  .inicio .area-tabela tbody { display: grid; gap: 10px; padding-bottom: 12px; }
+  .inicio .area-tabela tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 14px; border: 1px solid var(--rev-borda); border-radius: 10px; background: #fff; }
+  .inicio .area-tabela tbody td { display: block; height: auto; padding: 0; border: 0; font-size: 13px; }
+  .inicio .area-tabela tbody td[data-label="Descrição"] { grid-column: 1 / -1; color: var(--rev-texto); font-size: 15px; font-weight: 650; }
+  .inicio .area-tabela tbody td[data-label="Data"] { grid-column: 1; color: var(--rev-suave); font-size: 12px; }
+  .inicio .area-tabela tbody td[data-label="Categoria"] { grid-column: 2; color: var(--rev-suave); font-size: 12px; text-align: right; }
+  .inicio .area-tabela tbody td[data-label="Valor"] { grid-column: 1; color: var(--rev-texto); font-size: 18px; font-weight: 700; }
+  .inicio .area-tabela tbody td[data-label="Situação"] { grid-column: 2; justify-self: end; align-self: center; }
+  .inicio .area-tabela tbody td[colspan] { grid-column: 1 / -1; padding: 12px; color: var(--rev-suave); }
 }

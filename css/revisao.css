@@ -30,7 +30,7 @@
 .titulo-lista h2 { margin: 0; color: #1f2937; font-size: 18px; }
 .titulo-lista p { margin: 6px 0 0; color: var(--rev-suave); font-size: 13px; }
 .contador { padding: 7px 11px; border-radius: 20px; background: #f2f4f7; color: #475467; font-size: 12px; white-space: nowrap; }
-.filtros-revisao { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) gap: 12px; align-items: end padding: 16px 24px; border-top: 1px solid #f0f1f3; border-bottom: 1px solid #f0f1f3; background: #fcfcfd; }
+.filtros-revisao { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; align-items: end; padding: 16px 24px; border-top: 1px solid #f0f1f3; border-bottom: 1px solid #f0f1f3; background: #fcfcfd; }
 .filtros-revisao label { display: block; margin: 0; }
 .filtros-revisao input,.filtros-revisao select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d0d5dd; border-radius: 7px; background: #fff; color: #344054; font: inherit; font-size: 13px; }
 .filtros-revisao input:focus,.filtros-revisao select:focus,.form-edicao input:focus,.form-edicao select:focus,.form-edicao textarea:focus { outline: 3px solid #dbeafe; border-color: #7da3ef; }
@@ -116,7 +116,6 @@
   .filtros-revisao { grid-template-columns: 1fr; gap: 9px; padding: 13px 15px; }
   .filtros-revisao input,.filtros-revisao select { height: 40px; }
   .botao-limpar { min-height: 28px; padding-left: 0; }
-  /* A tabela de computador se apresenta como cartões nesta largura. */
   .tabela-rolagem table { min-width: 0; }
   .tabela-rolagem thead { display: none; }
   .tabela-rolagem tbody { display: grid; gap: 12px; padding: 0 12px 12px; }

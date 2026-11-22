@@ -31,7 +31,7 @@ body {
 
 .logo {
   display: block;
-  width: 250px; /* ajuste conforme necessário */
+  width: 250px;
   max-width: 100%;
   height: auto;
   padding: .35rem;
@@ -122,7 +122,6 @@ th { background: var(--rev-azul); color: white; }
 
 .acao-nova > span:first-child { font-size: 20px; line-height: 1; }
 
-/* Perfil visível do protótipo; identifica a área de demonstração atual. */
 .perfil-usuario {
   display: flex;
   flex-direction: column;
@@ -136,7 +135,6 @@ th { background: var(--rev-azul); color: white; }
 .perfil-usuario strong { font-size: 14px; font-weight: 650; }
 .ambiente-perfil { color: var(--rev-suave); font-size: 12px; }
 
-/* Foco visível e mensagens dos estados do formulário e da lista. */
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
   outline: 3px solid #bfdbfe;
@@ -154,7 +152,6 @@ select:focus-visible, textarea:focus-visible {
 .mensagem-estado.erro { border-color: #fecdca; background: #fef3f2; color: #b42318; }
 .mensagem-estado.aviso { border-color: #fedf89; background: #fffaeb; color: var(--rev-ambar); }
 
-/* As cores da situação seguem a paleta descrita nos protótipos. */
 .situacao { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 10px; border: 1px solid; border-radius: 8px; font-size: 12px; font-weight: 650; white-space: nowrap; }
 .situacao-revisao { border-color: var(--rev-ambar); background: #fffaeb; color: var(--rev-ambar); }
 .situacao-aprovada, .situacao-reembolsada { border-color: #6ce9a6; background: #ecfdf3; color: #027a48; }
